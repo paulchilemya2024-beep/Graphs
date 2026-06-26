@@ -45,5 +45,9 @@ pre = [[1,0],[2,1],[3,2]]
 solution2= Solution().canFinish(Number, pre)
 print(solution2)
 
+# Time: O(V + E)
+
+# Space: O(V + E) (graph + recursion stack)
+
 
         
