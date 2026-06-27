@@ -13,13 +13,16 @@ class Graph:
         if not directed:
             self.adj[v].append(u)
 
-def dfsrecursive(graph, node, visited):
+def dfsrecursive(graph, node, visited,order):
+    
     if node in visited:
         return 
     visited.add(node)
+    order.append(node)
 
     for x in graph.adj[node]:
-        dfsrecursive(graph, x, visited)
+        dfsrecursive(graph, x, visited,order)
+   
 
 
 # Iterative
@@ -44,9 +47,10 @@ g.add_edge(1, 3)
 g.add_edge(2, 4)
 
 visited = set()
-dfsrecursive(g, 0, visited)
-print("DFS Recursive:", visited)
-print("DFS Iterative:", dfsIterative(g, 0))
+order =[]
+dfsrecursive(g, 0, visited,order)
+print("DFS Recursive:", order)
+# print("DFS Iterative:", dfsIterative(g, 0))
 
 
 
