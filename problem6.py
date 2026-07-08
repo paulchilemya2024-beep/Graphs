@@ -1,44 +1,56 @@
-# LeetCode 743 — Network Delay Time.
-# You’re given a directed weighted graph.
-# You must compute how long it takes for a signal to reach every node, starting from node k.
-# You have:
-# times: list of edges → [u, v, w]  
-# meaning: from node u to node v takes w time
-# n: number of nodes k: starting node\
-from collections import defaultdict
-import heapq
+# # LeetCode 286 — Walls and Gates  
+# You are given a 2D grid with three types of values:
+# -1  → wall (cannot pass)
+#  0  → gate
+# INF → empty room (represented as 2^31 - 1)
+# Fill each empty room with the distance to its nearest gate.
+# If a room cannot reach any gate, leave it as INF.
+
+from collections import deque
 from typing import List
+
 class Solution:
-    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:
+    def wallsAndGates(self, rooms:List[List[int]])-> List[List[int]]:
+        ROWS,COLS = len(rooms),len(rooms[0])
+        visited = set()
+        q = deque()
 
-        edges = defaultdict(list)
-        for u,v,w in times:
-            edges[u].append((v,w))
-            
-        minHeap = [(0,k)]
-        visit = set()
-        t=0
-
-        while minHeap:
-            w1,n1 = heapq.heappop(minHeap)
-            if n1 in visit:
-                return
-            visit.add(n1)
-            t = max(t,w1)
-            for n2,w2 in edges[n1]:
-                if n2 not in visit:
-                    heapq.heappush(minHeap,(w1+w2,n2))
-        return t if len(visit) ==n else -1
-            
-times = [[1,2,1]]
-n = 2
-k = 1
-print(Solution().networkDelayTime(times,n,k))
+        def addRoom(r,c):
+            if r<0 or r==ROWS or c==COLS or c<0 or (r,c) in visited or rooms[r][c] ==-1:
+               return
+            visited.add((r,c))
+            q.append([r,c])
+                
 
 
-# Time Complexity: O(E log n)
-# This is the standard complexity for Dijkstra with a min‑heap.
-# Space Complexity: O(n + E)
-# Because you store:
-# adjacency list → O(E)
-# distance dictionary → O(n)
+        for r in range(ROWS):
+            for c in range(COLS):
+                if rooms[r][c] ==0:
+                    visited.add((r,c))
+                    q.append([r,c])
+        
+        distance = 0
+        while q:
+            for i in range(len(q)):
+                r, c = q.popleft()
+                rooms[r][c] =distance
+                addRoom(r+1,c)
+                addRoom(r-1,c)
+                addRoom(r,c+1)
+                addRoom(r,c-1)
+            distance+=1
+        return rooms
+
+# TIME COMPLEXITY
+# O(mn)
+# SPACE COMPLEXITY
+# O(mn)
+
+grid = [
+        [2147483647, -1, 0, 2147483647],
+        [2147483647, 2147483647, 2147483647, -1],
+        [2147483647, -1, 2147483647, -1],
+        [0, -1, 2147483647, 2147483647]
+    ]
+
+print(Solution().wallsAndGates(grid))
